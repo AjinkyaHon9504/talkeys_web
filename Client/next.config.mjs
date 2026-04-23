@@ -16,10 +16,10 @@ const nextConfig = {
 		// ignoreBuildErrors: true,
 	},
 	env: {
-		BACKEND_URL: process.env.BACKEND_URL,
+		BACKEND_URL: process.env.BACKEND_URL || "http://localhost:5000",
 	},
 	images: {
-		domains: ["res.cloudinary.com", "api.dicebear.com"],
+		domains: ["res.cloudinary.com", "api.dicebear.com", "webassets.mongodb.com"],
 		dangerouslyAllowSVG: true,
 		contentSecurityPolicy: "default-src 'self'; img-src * data:blob:;",
 	},

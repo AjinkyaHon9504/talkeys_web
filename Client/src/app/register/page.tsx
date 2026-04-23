@@ -74,13 +74,24 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const token = localStorage.getItem("accessToken");
-      const response = await fetch(`https://api.talkeys.xyz/register`, {
+      
+      const payload = {
+        Name: data.teamName,
+        Email: data.contactEmail,
+        Phone: data.contactPhone || "0000000000",
+        isSlotted: 1,
+        isTeamEvent: false,
+        isPaid: false,
+        date: new Date().toISOString()
+      };
+
+      const response = await fetch(`http://localhost:5000/reqEvent`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
@@ -88,6 +99,7 @@ export default function RegisterPage() {
       await response.json();
       alert("Successfully registered!");
     } catch (error) {
+      console.error("Registration error:", error);
       alert("Registration failed!");
     } finally {
       setLoading(false);
